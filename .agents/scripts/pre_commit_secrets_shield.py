@@ -8,6 +8,7 @@ chaves criptográficas, tokens de nuvem/IA e credenciais em arquivos staged.
 Exit Codes:
   0 - Nenhum segredo detectado (Commit Seguro)
   1 - Segredo detectado (Commit Bloqueado)
+  2 - Falha na leitura do staging (Commit Bloqueado)
 """
 
 import sys
@@ -86,19 +87,16 @@ def get_staged_diff(target_dir: str = None) -> str:
     cmd = ['git', 'diff', '--staged', '--no-color']
     cwd = target_dir or os.getcwd()
     
-    try:
-        res = subprocess.run(
-            cmd,
-            capture_output=True,
-            text=True,
-            encoding='utf-8',
-            errors='ignore',
-            cwd=cwd
-        )
-        return res.stdout or ''
-    except Exception as e:
-        print(f"[WARN] Falha ao executar 'git diff --staged': {e}", file=sys.stderr)
-        return ''
+    return subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        encoding='utf-8',
+        errors='replace',
+        cwd=cwd,
+        check=True,
+    ).stdout
+
 
 def scan_text(diff_text: str):
     """Varre as linhas adicionadas (+) em busca de segredos."""
@@ -135,7 +133,11 @@ def scan_text(diff_text: str):
 
 def main():
     target_dir = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
-    diff_text = get_staged_diff(target_dir)
+    try:
+        diff_text = get_staged_diff(target_dir)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(f"[BLOCKED] Falha ao ler o staging do Git: {error}", file=sys.stderr)
+        sys.exit(2)
     
     if not diff_text.strip():
         print("[PASS] Pre-Commit Secrets Shield: Nenhum arquivo staged ou diff vazio.")
@@ -156,7 +158,7 @@ def main():
         print("Isole as credenciais em variáveis de ambiente (.env) e use .env.example.\n")
         sys.exit(1)
     else:
-        print("[PASS] Pre-Commit Secrets Shield: Staging verificado. Nenhum segredo detectado. 100% Seguro!")
+        print("[PASS] Pre-Commit Secrets Shield: Staging verificado. Nenhum padrão de segredo detectado.")
         sys.exit(0)
 
 if __name__ == '__main__':

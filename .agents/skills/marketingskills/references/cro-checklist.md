@@ -4,7 +4,7 @@
 - [ ] O título responde com clareza: *O que é?* e *Qual dor resolve?*
 - [ ] Há um subtítulo explicando o mecanismo ou benefício chave sem jargões corporativos ocos.
 - [ ] O Call to Action (CTA) principal é um botão sólido destacado, com contraste visual AA.
-- [ ] Há uma prévia visual autêntica da interface do sistema (Bento Grid / PDV em ação).
+- [ ] Há uma prévia visual autêntica da interface do sistema (fluxo principal em uso).
 
 ---
 
@@ -17,5 +17,5 @@
 
 ## 3. Matriz de Comparação de Preços
 - [ ] O plano recomendado possui destaque visual com badge institucional.
-- [ ] Os recursos são comparados por funcionalidade real (ex: *Lotes PEPS/FIFO*, *Emissão NFC-e*, *Relatório DRE*), não por adjetivos vagos.
+- [ ] Os recursos são comparados por funcionalidade real (ex: *exportação em lote*, *histórico de versões*, *relatórios agendados*), não por adjetivos vagos.
 - [ ] Ausência de taxas ocultas ou termos ambíguos.

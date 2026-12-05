@@ -4,7 +4,7 @@
 Evite seletores frágeis baseados em estrutura profunda de divs (`div > div:nth-child(3)`). Prefira seletores semânticos:
 - `page.getByRole('button', { name: 'Finalizar Venda' })`
 - `page.getByLabel('Código de Barras ou Nome')`
-- `page.getByTestId('pdv-total-display')`
+- `page.getByTestId('summary-status')`
 
 ---
 

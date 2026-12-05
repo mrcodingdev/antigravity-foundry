@@ -1,6 +1,8 @@
 # 🚀 A Trajetória do Antigravity Foundry: Do Colapso dos Chats Monolíticos à Fábrica de Software Autônoma
 # 07_THE_FOUNDRY_JOURNEY_AND_MANIFESTO.md
 
+Este manifesto descreve a concepção original. Para o fluxo atual e os perfis disponíveis, consulte o [Método Fundido](02_THE_GATED_SDLC.md) e a [matriz de perfis](03_AGENT_MATRIX.md).
+
 > *"Não construímos ferramentas para substituir o julgamento humano, mas para resgatá-lo da lama do caos não determinístico."*  
 > — **Manifesto Antigravity Foundry**
 
@@ -11,7 +13,6 @@
 1. [A Gênese: A Falácia do Chat Monolítico & O Colapso do "Vibecoding"](#1-a-gênese-a-falácia-do-chat-monolítico--o-colapso-do-vibecoding)
 2. [A Odisséia de Pesquisa: A Análise das 60 Referências Mundiais](#2-a-odisséia-de-pesquisa-a-análise-das-60-referências-mundiais)
 3. [A Grande Síntese: A Arquitetura Soberana do Antigravity Foundry](#3-a-grande-síntese-a-arquitetura-soberana-do-antigravity-foundry)
-4. [O Cockpit 2D & O Retorno do Prazer Visual na Engenharia](#4-o-cockpit-2d--o-retorno-do-prazer-visual-na-engenharia)
 5. [O Manifesto do Antigravity Foundry (Os 10 Mandamentos da Engenharia Agêntica)](#5-o-manifesto-do-antigravity-foundry)
 6. [Do Piloto Restrito ao Ecossistema Universal Open-Source](#6-do-piloto-restrito-ao-ecossistema-universal-open-source)
 
@@ -156,29 +157,6 @@ Para que qualquer código alcance o repositório principal, ele precisa ser subm
 - **`test-engineer`:** Executa a suíte de testes no terminal com asserções de casos de borda e regressão, exigindo cobertura sólida e exit code `0`.
 - **`web-performance-auditor`:** Mede o tempo de carregamento, consumo de memória, tamanho de bundle e metas de Core Web Vitals (LCP < 1.2s, INP < 50ms, CLS = 0).
 - **`anti-slop-ui-auditor`:** Varre o código em busca dos 20 vícios visuais de AI Slop, exige conformidade WCAG 2.1 AA (contraste > 4.5:1) e numerais tabulares em tabelas financeiras.
-
----
-
-## 4. O Cockpit 2D & O Retorno do Prazer Visual na Engenharia
-
-A automação por IA não precisa ser uma experiência cinzenta, invisível ou confinada a linhas intermináveis de terminal. Inspirado pela genialidade de Chaitanya Giri em `munder-difflin`, o Foundry integra nativamente o **Antigravity Cockpit 2D** (`cockpit/`).
-
-```
-+-----------------------------------------------------------------------------------+
-| 🏢 ANTIGRAVITY FOUNDRY COCKPIT - 60 FPS RETRO PIXEL-ART COMMAND CENTER           |
-+-----------------------------------------------------------------------------------+
-|  [SALA DE GOVERNANÇA]      [SALA DE DEV]         [LABORATÓRIO QA]  [BUNKER SEC]   |
-|   👑 Maestro (Planejando)   🔨 Backend (SQL)      🧪 Tester (Jest)  🛡️ Security    |
-|   📋 SDD Plan: WBS #04      💻 Frontend (CSS)     ⚡ Perf (LCP)     🔍 Scanner    |
-+-----------------------------------------------------------------------------------+
-|  HUD TELEMETRIA VIVA: Agents: 9 Active | Steps: 42 | Gates: [5/6 PASS] | Lat: 12ms|
-|  AUDIO SYNTH: [●] 8-Bit Chiptune Web Audio Synthesizer (Active Soundscape)       |
-+-----------------------------------------------------------------------------------+
-```
-
-- **Renderização a 60 FPS sem Lag:** Desenvolvido em HTML5 Canvas nativo com técnicas herdadas do `gsap-skills`, atualizando posições de sprites, estados e animações sem causar refluxos de layout (*layout thrashing*).
-- **Sintetizador Web Audio Procedural:** Sons em tempo real inspirados no framework `pipecat`, emitindo beeps agradáveis de chiptune procedural a cada transição de estado (`planning`, `building`, `gate_passed`, `gate_vetoed`).
-- **Telemetria SSE com Daemon Herdr:** Streaming contínuo e assíncrono de eventos direto do disco para o navegador via Server-Sent Events, sem sobrecarregar a memória dos agentes de IA.
 
 ---
 

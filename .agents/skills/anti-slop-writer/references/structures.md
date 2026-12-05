@@ -45,7 +45,7 @@ Atribuir vontades, ações biológicas ou intencionalidade humana a coisas inani
 - **Proibido:** *"O software entende que o usuário quer sair."*
 - **Correto:** *"O software detecta o evento de encerramento de sessão."*
 - **Proibido:** *"A regra de negócio decidiu bloquear a venda."*
-- **Correto:** *"O sistema bloqueia a venda caso o estoque seja insuficiente."*
+- **Correto:** *"O aplicativo mantém a versão atual quando a validação falha."*
 
 ---
 
