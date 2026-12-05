@@ -1,5 +1,7 @@
 # Style Index
 
+Os modelos PowerPoint deste diretório vêm do [OfficeCLI upstream](https://github.com/iOfficeAI/OfficeCLI/tree/257d8763d4ef5d464d998380c044dcf9866b094a/skills/morph-ppt/reference/styles) e mantêm a [licença Apache 2.0](../../LICENSE) e o [NOTICE](../../NOTICE).
+
 The Agent uses this table to quickly select a reference style based on the topic. After selecting, read `<directory>/style.md` to understand the design philosophy; read `build.sh` when you need an implementation reference.
 
 **Important Notice**:

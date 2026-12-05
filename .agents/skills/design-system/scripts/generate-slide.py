@@ -8,8 +8,10 @@ NO hardcoded colors, fonts, or spacing allowed
 
 import argparse
 import json
+import os
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 from datetime import datetime
 
 
@@ -28,12 +30,8 @@ def _safe_url(url, default='#'):
         return escape(str(url), quote=True)
     return default
 
-# Paths
-SCRIPT_DIR = Path(__file__).parent
-DATA_DIR = SCRIPT_DIR.parent / "data"
-TOKENS_CSS = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.css"
-TOKENS_JSON = Path(__file__).resolve().parents[4] / "assets" / "design-tokens.json"
-OUTPUT_DIR = Path(__file__).resolve().parents[4] / "assets" / "designs" / "slides"
+OUTPUT_DIR = Path("assets/designs/slides")
+DEFAULT_TOKENS_CSS = Path("assets/design-tokens.css")
 
 # ============ BRAND-COMPLIANT SLIDE TEMPLATE ============
 # ALL values reference CSS variables from design-tokens.css
@@ -634,7 +632,7 @@ SLIDE_GENERATORS = {
 }
 
 
-def generate_deck(slides_data, title="Pitch Deck"):
+def generate_deck(slides_data, title, tokens_css_path):
     """Generate complete deck from slide data list"""
     slides_html = ""
     for slide in slides_data:
@@ -645,12 +643,9 @@ def generate_deck(slides_data, title="Pitch Deck"):
         else:
             print(f"Warning: Unknown slide type '{slide_type}'")
 
-    # Calculate relative path to tokens CSS
-    tokens_rel_path = "../../../assets/design-tokens.css"
-
     return SLIDE_TEMPLATE.format(
         title=escape(str(title)),
-        tokens_css_path=tokens_rel_path,
+        tokens_css_path=tokens_css_path,
         slides_content=slides_html
     )
 
@@ -658,7 +653,9 @@ def generate_deck(slides_data, title="Pitch Deck"):
 def main():
     parser = argparse.ArgumentParser(description="Generate brand-compliant slides")
     parser.add_argument("--json", "-j", help="JSON file with slide data")
-    parser.add_argument("--output", "-o", help="Output HTML file path")
+    parser.add_argument("--output", "-o", type=Path, help="Output HTML file path")
+    parser.add_argument("--tokens-css", type=Path, default=DEFAULT_TOKENS_CSS,
+                        help="Path to the project token stylesheet")
     parser.add_argument("--demo", action="store_true", help="Generate demo deck")
 
     args = parser.parse_args()
@@ -744,26 +741,31 @@ def main():
             }
         ]
 
-        html = generate_deck(demo_slides, "ClaudeKit Marketing - Pitch Deck")
-
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        output_path = OUTPUT_DIR / f"demo-pitch-{datetime.now().strftime('%y%m%d')}.html"
-        output_path.write_text(html, encoding='utf-8')
-        print(f"Demo deck generated: {output_path}")
-
+        slides = demo_slides
+        title = "ClaudeKit Marketing - Pitch Deck"
+        name = f"demo-pitch-{datetime.now().strftime('%y%m%d')}.html"
     elif args.json:
-        with open(args.json, 'r') as f:
-            data = json.load(f)
-
-        html = generate_deck(data.get('slides', []), data.get('title', 'Presentation'))
-
-        output_path = Path(args.output) if args.output else OUTPUT_DIR / f"deck-{datetime.now().strftime('%y%m%d-%H%M')}.html"
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-        output_path.write_text(html, encoding='utf-8')
-        print(f"Deck generated: {output_path}")
-
+        with open(args.json, encoding="utf-8") as stream:
+            data = json.load(stream)
+        slides = data.get("slides", [])
+        title = data.get("title", "Presentation")
+        name = f"deck-{datetime.now().strftime('%y%m%d-%H%M')}.html"
     else:
         parser.print_help()
+        return
+
+    output_path = args.output or OUTPUT_DIR / name
+    if not args.tokens_css.is_file():
+        parser.error(f"Token stylesheet not found: {args.tokens_css}. Supply --tokens-css.")
+    try:
+        relative_path = os.path.relpath(args.tokens_css.resolve(), output_path.parent.resolve())
+    except ValueError:
+        parser.error("Keep the HTML output and token stylesheet on the same drive.")
+    href = quote(Path(relative_path).as_posix())
+    html = generate_deck(slides, title, href)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(html, encoding="utf-8")
+    print(f"Deck generated: {output_path}")
 
 
 if __name__ == "__main__":

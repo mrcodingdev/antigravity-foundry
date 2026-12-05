@@ -125,11 +125,11 @@ AI-generated UI has recognizable patterns. Avoid all of them:
 | Excessive gradients | Gradients add visual noise and clash with most design systems | Flat or subtle gradients matching the design system |
 | Rounded everything (rounded-2xl) | Maximum rounding signals "friendly" but ignores the hierarchy of corner radii in real designs | Consistent border-radius from the design system (4px - 8px) |
 | Badge Clutter / Pill Overdose | Wrapping every number, payment method, or count in gray pill badges turns tables into cluttered patchworks | Clean text alignment with subtle icon/dot indicators (Stripe / Shopify style) |
-| Lazy Pluralization (`item(ns)`) | Outputting `1 item(ns)` or `2 item(ns)` exposes lazy templates without proper conditional logic | Proper ternary conditional: `($qtd == 1 ? '1 item' : $qtd . ' itens')` |
+| Lazy Pluralization (`item(ns)`) | Outputting `1 item(ns)` or `2 item(ns)` exposes lazy templates without proper conditional logic | Use the project’s pluralization API or localization library |
 | Icon Spam in Tables | Repeating the same decorative icon (`fa-clock`, `fa-calendar`) in all 50 table rows adds visual fatigue | Clean text with `tabular-nums`; let column headers convey the data type |
-| Traffic Light Fluorescent Totals | Painting standard order totals in fluorescent green (`text-success`) cheapens financial reports | Sincere authoritative dark slate (`#0f172a` / `#1e293b`) with font-semibold tabular nums; green only for positive net profit |
-| Outdated 2012 KPIs (`border-left: 4px`) | Using 4px colored left borders mimics legacy Bootstrap 2012 dashboards (AdminLTE) | Modern Bento Grid cards with subtle 1px border and soft icon box (`.kpi-icon-box`) |
-| Raw 44-digit Fiscal Keys Inline | Dumping raw NFC-e keys inline under client names creates broken, cluttered text | Clean status chip (`NFC-e Emitida`) with tooltip / copy popover |
+| Unclear status colors | Color without a consistent meaning makes comparison harder | Use semantic tokens and pair color with a text label or another cue |
+| Uniform emphasis | Treating every metric as equally important makes scanning harder | Use the project’s component patterns and give priority to metrics that support the current task |
+| Long Identifiers Inline | Long request IDs can crowd summary rows | Show a clear status and provide a labeled copy action when the full value is needed |
 | Conflicting Dual Search / Filter | Having a "Live filter" input on card headers alongside a filter form creates cognitive friction | Unified search grid integrated into the primary filter component |
 | Generic hero sections | Template-driven layout with no connection to the actual content or user need | Content-first layouts |
 | Lorem ipsum-style copy | Placeholder text hides layout problems that real content reveals (length, wrapping, overflow) | Realistic placeholder content |
@@ -260,7 +260,7 @@ Design for mobile first, then expand:
 ">
 ```
 
-Test at these breakpoints: 320px, 768px, 1024px, 1440px.
+Choose test widths from the project’s supported devices and layout breakpoints. Include the narrowest relevant width and at least one width on each side of a changed breakpoint.
 
 ## Loading and Transitions
 
@@ -301,7 +301,9 @@ function useToggleTask() {
 
 ## See Also
 
-For detailed accessibility requirements and testing tools, see `../../references/accessibility-checklist.md`.
+Compare com uma tela equivalente do projeto e identifique qual componente ou token sustenta a escolha. Registre evidência por estado, incluindo carregamento, vazio, erro, sucesso, teclado e foco, conforme se aplicarem à tarefa.
+
+For detailed accessibility requirements and testing tools, see [checklist de referência](references/accessibility-checklist.md).
 
 ## Common Rationalizations
 
@@ -338,7 +340,7 @@ After building UI:
 - [ ] Skip link exists and is functional for keyboard users
 - [ ] All interactive elements are keyboard accessible (Tab through the page)
 - [ ] Screen reader can convey the page's content and structure
-- [ ] Responsive: works at 320px, 768px, 1024px, 1440px
+- [ ] Responsive: works at relevant widths, including changed breakpoint boundaries
 - [ ] Print layout (`@media print`) cleans navigation and non-essential chrome
 - [ ] Loading, error, and empty states all handled
 - [ ] Follows the project's design system (spacing, colors, typography, solid buttons)

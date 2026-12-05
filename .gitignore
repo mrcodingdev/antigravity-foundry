@@ -1,5 +1,4 @@
 node_modules/
-cockpit/node_modules/
 *.log
 *.tmp
 .env
@@ -9,7 +8,5 @@ Thumbs.db
 coverage/
 dist/
 scratch/
-cockpit/orchestrator_inbox.jsonl
-cockpit/interactions.jsonl
 __pycache__/
 *.pyc

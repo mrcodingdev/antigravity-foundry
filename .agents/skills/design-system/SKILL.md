@@ -100,10 +100,9 @@ node scripts/validate-tokens.cjs --dir src/
 ## Integration
 
 **With frontend-ui-engineering:** Tokens map directly to accessible HTML/CSS components
-**With GEMINI.md:** Enforces solid button colors (#1e40af, #dc2626, #16a34a) and clean topbar
+**Project conventions:** Start from the project’s existing components, brand tokens, and interaction states. Use the starter palette only as an example.
 
-**Skill Dependencies:** frontend-ui-engineering
-**Primary Agents:** web-performance-auditor, chief-erp-architect
+**Related skill:** `frontend-ui-engineering` can help when applying tokens to components. The scripts can be used independently.
 
 ## Slide System
 
@@ -111,12 +110,14 @@ Brand-compliant presentations using design tokens + Chart.js + contextual decisi
 
 ### Source of Truth
 
-| File | Purpose |
-|------|---------|
-| `docs/brand-guidelines.md` | Brand identity, voice, colors |
-| `assets/design-tokens.json` | Token definitions (primitive→semantic→component) |
-| `assets/design-tokens.css` | CSS variables (import in slides) |
-| `assets/css/slide-animations.css` | CSS animation library |
+Use the target project's brand guidance and token files. If it has no token JSON, start from the [included template](templates/design-tokens-starter.json). Run the generator from the target project root and pass the project's token stylesheet explicitly when it lives outside the default project assets directory.
+
+```sh
+node /path/to/design-system/scripts/generate-tokens.cjs --config tokens.json -o tokens.css
+python3 /path/to/design-system/scripts/generate-slide.py --demo --tokens-css tokens.css --output demo.html
+```
+
+Use the demo to inspect the layout, then supply project-specific tokens for the CSS variables used by your deck. Keep the stylesheet alongside the exported deck or preserve its relative path.
 
 ### Slide Search (BM25)
 
@@ -158,7 +159,7 @@ python scripts/search-slides.py "cta" --context --position 9 --prev-emotion frus
    b. Query slide-typography.csv → type scale
    c. Query slide-color-logic.csv → color treatment
    d. Query slide-backgrounds.csv → image if needed
-   e. Apply animation class from slide-animations.css
+   e. Apply existing project animation classes only when relevant
         ↓
 4. Generate HTML with design tokens
         ↓
@@ -176,13 +177,7 @@ System calculates pattern breaks at 1/3 and 2/3 positions.
 
 ### Slide Requirements
 
-**ALL slides MUST:**
-1. Import `assets/design-tokens.css` - single source of truth
-2. Use CSS variables: `var(--color-primary)`, `var(--slide-bg)`, etc.
-3. Use Chart.js for charts (NOT CSS-only bars)
-4. Include navigation (keyboard arrows, click, progress bar)
-5. Center align content
-6. Focus on persuasion/conversion
+When using the included HTML generator, link the stylesheet supplied through `--tokens-css` and use the project’s token variables. Choose layout, data visualization tools, navigation, and narrative goals for the audience and delivery format. Make interactive navigation usable by keyboard.
 
 ### Chart.js Integration
 
@@ -223,10 +218,7 @@ font-family: 'Space Grotesk';
 
 ### Reference Implementation
 
-Working example with all features:
-```
-assets/designs/slides/claudekit-pitch-251223.html
-```
+Use the `--demo` command above to generate an example locally.
 
 ### Command
 
@@ -239,6 +231,6 @@ assets/designs/slides/claudekit-pitch-251223.html
 1. Never use raw hex in components - always reference tokens
 2. Semantic layer enables theme switching (light/dark)
 3. Component tokens enable per-component customization
-4. Use HSL format for opacity control
+4. Use the color format supported by the project
 5. Document every token's purpose
-6. **Slides must import design-tokens.css and use var() exclusively**
+6. Link the project stylesheet when generating an HTML deck

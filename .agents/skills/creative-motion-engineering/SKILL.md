@@ -1,67 +1,49 @@
 ---
 name: creative-motion-engineering
-description: Engenharia de animações de alto impacto, micro-interações táteis e storytelling cinético usando Anime.js (v4 / v3), SVG morphing, Scroll Observer e física de molas (springs) para interfaces B2B de alto padrão e Landing Pages fora da curva.
+description: Engenharia de animações de alto impacto, micro-interações táteis e storytelling cinético usando Anime.js (v4 / v3), SVG morphing, Scroll Observer e física de molas (springs) para interfaces e narrativas visuais.
 ---
 
 # 🪄 Skill: Creative Motion Engineering & Anime.js Mastery (v4.0.0)
 
 Esta skill estabelece os princípios de arquitetura cinética, física de interfaces e micro-interações interativas utilizando o motor **Anime.js** (com foco na arquitetura moderna **v4.0.0** e suporte a **v3.2**).
 
-A skill equilibra dois universos distintos de desenvolvimento web:
-1. **Ambiente Enterprise B2B (SaaS / ERP):** Micro-interações discretas, contadores numéricos vivos, feedback tátil instantâneo e respeito rígido ao *Anti-Slop* e à produtividade do operador.
-2. **Ambiente Creative & Landing Pages (Awwwards / High-Conversion):** Storytelling atrelado à rolagem (*Scroll Observer*), tipografia cinética, botões magnéticos, SVG morphing e física de molas arrastáveis (*Draggable & Flick*).
+## Escolha o papel do movimento
 
----
+Para feedback de uma ação, mantenha a transição breve e preserve a resposta ao teclado. Em narrativas visuais, use movimento para explicar uma relação ou sequência. Escolha duração e efeitos pelo conteúdo, pelas condições de uso e pelos tokens de movimento do projeto. Respeite a preferência de movimento reduzido.
 
-## 🎯 1. Os Dois Modos de Operação Cinética
+## Exemplos de implementação
 
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                   DUAL-MODE CREATIVE MOTION FRAMEWORK                            │
-├─────────────────────────────────────────┬────────────────────────────────────────┤
-│ MODO 1: ENTERPRISE B2B / ERP            │ MODO 2: CREATIVE / LANDING PAGES       │
-├─────────────────────────────────────────┼────────────────────────────────────────┤
-│ • Filosofia: "Invisível até o feedback" │ • Filosofia: "Efeito Uau & Imersão"    │
-│ • Duração: Ultra-rápida (150ms - 350ms) │ • Duração: Fluida e coreografada (0.6s)│
-│ • Física: Molas amortecidas (sem jank)  │ • Física: Elastic, Overdamped springs  │
-│ • Casos: Roll-up de R$, Checkmark SVG,  │ • Casos: Scroll Observer, SVG Morph,   │
-│   Toasts táteis, Transição de abas      │   Magnetic buttons, Kinetic type       │
-│ • Regra de Ouro: Zero perda de foco     │ • Regra de Ouro: Reter e converter     │
-└─────────────────────────────────────────┴────────────────────────────────────────┘
-```
-
----
-
-## 🏛️ 2. Padrões de Implementação no Modo B2B (MrStock ERP & SaaS)
-
-Em sistemas de gestão e balcões de alta velocidade, a animação nunca pode atrasar o fluxo de trabalho. Os 4 pilares autorizados são:
-
-### A. Contadores Numéricos Financeiros (KPI Roll-Up)
-Para carregar valores monetários e métricas do Dashboard sem travamentos:
+### A. Contadores numéricos
+Para apresentar uma métrica sem atrasar a atualização do conteúdo:
 
 ```javascript
-// Exemplo Anime.js v4 / v3: Contador de R$ suave e sem lag
-function animarContadorFinanceiro(elementoId, valorFinal, duracao = 1000) {
+// Exemplo com a API anime() do Anime.js v3
+function animarContador(elementoId, valorFinal, locale, duracao = 350) {
   const el = document.getElementById(elementoId);
   if (!el) return;
   
+  const formatador = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = formatador.format(valorFinal);
+    return;
+  }
   const obj = { val: 0 };
   
   anime({
     targets: obj,
     val: valorFinal,
-    round: 100, // 2 casas decimais
+    round: 1,
     easing: 'easeOutExpo',
     duration: duracao,
     update: function() {
-      el.textContent = 'R$ ' + obj.val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      el.textContent = formatador.format(obj.val);
     }
   });
 }
 ```
 
-### B. Micro-Interação de Sucesso Fiscal (SVG Line Drawing)
-Quando a NFC-e ou venda é confirmada com sucesso, o ícone desenha seu traço verde instantaneamente:
+### B. Confirmação visual de sucesso (SVG Line Drawing)
+Quando o envio de um formulário é confirmado com sucesso, o ícone desenha o traço usando os tokens de estado do projeto:
 
 ```javascript
 // Desenho vetorial de confirmação (Checkmark SVG)

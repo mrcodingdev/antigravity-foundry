@@ -516,6 +516,8 @@ k6 run --out cloud load-test.js
 
 ### Interpreting Results
 
+The numbers below illustrate a web service under one workload. Use the project’s service objectives, traffic profile, baseline, and environment for acceptance thresholds.
+
 | Metric | Description | Good | Warning | Bad |
 |--------|-------------|------|---------|-----|
 | http_req_duration (p95) | 95% response time | < 300ms | 300-500ms | > 500ms |

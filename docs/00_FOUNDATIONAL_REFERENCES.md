@@ -1,6 +1,8 @@
 # 🏛️ Compêndio de Referências Fundacionais & Hall da Fama (66 Tecnologias)
 # 00_FOUNDATIONAL_REFERENCES.md
 
+Este compêndio registra a pesquisa de origem, inclusive recursos de protótipos históricos. Para os componentes atuais, consulte o [catálogo](04_SKILLS_CATALOG.md).
+
 > *"Se vi mais longe, foi por estar sobre os ombros de gigantes."*  
 > — **Isaac Newton**
 
@@ -16,7 +18,7 @@ Este documento cataloga exaustivamente **cada uma das 66 referências** que form
 | :---: | :--- | :---: | :--- |
 | **Leva 1** | Fundamentos de IA, SDLC e Qualidade Web | 18 | Taxonomia de skills, swarms, SDD, Karpathy Laws, Clean Code e HUDs |
 | **Leva 2** | Cibersegurança Ofensiva, Core Web Vitals e Disciplina | 20 | MITRE ATT&CK, PoCs sem exploit, Core Web Vitals, LLMs.txt e Hard Gates |
-| **Leva 3** | Harnesses e Softwares Executáveis | 5 | Cockpits 2D, memória progressiva, Single-Committer e voz em tempo real |
+| **Leva 3** | Harnesses e Softwares Executáveis | 5 | painéis visuais 2D, memória progressiva, Single-Committer e voz em tempo real |
 | **Leva 4** | Loops Autônomos & Motores de Execução | 4 | Proof over Declared Done, Supply Chain Hardening, Fresh Context e L1-L3 |
 | **Leva 5** | Servidores MCP de Alta Performance | 7 | Auditoria de rede, PageSpeed, SEO, AST Tree-Sitter e asserção de APIs |
 | **Leva 6** | Ecossistema Corporativo, Fiscal & Agentes | 5 | Arquiteturas transacionais enxutas, antifraude, personas e No-Slop textual |
@@ -93,12 +95,12 @@ Esta leva estabeleceu o alicerce disciplinar, a metodologia de especificação, 
 ### 13. [`ustoppble/overclick`](https://github.com/ustoppble/overclick)
 * **Autor / Organização:** Ustoppble
 * **Conceito Primordial:** Quadro de tarefas autônomo e telemetria de consumo de tokens, latência e steps de execução via ferramentas MCP.
-* **Absorção no Foundry:** O painel de métricas e WBS (*Work Breakdown Structure*) integrado ao HUD do Antigravity Cockpit.
+* **Absorção no Foundry:** O painel de métricas e WBS (*Work Breakdown Structure*) integrado ao HUD do painel visual do protótipo original.
 
 ### 14. [`herdrdev/herdr`](https://github.com/herdrdev/herdr)
 * **Autor / Organização:** Herdr Dev Team
 * **Conceito Primordial:** Terminal multiplexer daemon para coordenação de múltiplos processos de IA em background, expondo estados (`working`, `blocked`, `idle`) via streaming SSE.
-* **Absorção no Foundry:** O motor assíncrono `cockpit/agent-scanner.js` que alimenta o Cockpit 2D com telemetria viva sem onerar a execução principal.
+* **Absorção no Foundry:** O motor assíncrono da versão original que alimenta o painel visual do protótipo original com telemetria viva sem onerar a execução principal.
 
 ### 15. [`trycua/cua`](https://github.com/trycua/cua)
 * **Autor / Organização:** CUA Team
@@ -118,7 +120,7 @@ Esta leva estabeleceu o alicerce disciplinar, a metodologia de especificação, 
 ### 18. [`greensock/gsap-skills`](https://github.com/greensock/gsap-skills)
 * **Autor / Organização:** GreenSock Team
 * **Conceito Primordial:** Padrões de animação de ultra-alta performance a 60 FPS acelerados exclusivamente por hardware GPU (`transform`, `opacity`), eliminando *layout thrashing* e reflows.
-* **Absorção no Foundry:** Regras rígidas de animação do `@anti-slop-ui-auditor` e o motor de renderização do Cockpit 2D em Pixel Art.
+* **Absorção no Foundry:** Regras rígidas de animação do `@anti-slop-ui-auditor` e o motor de renderização do painel visual do protótipo original em Pixel Art.
 
 ---
 
@@ -129,7 +131,7 @@ Esta leva blindou o Foundry com rigor militar de cibersegurança, auditoria emp�
 ### 19. [`usestrix/strix`](https://github.com/usestrix/strix)
 * **Autor / Organização:** Strix AI
 * **Conceito Primordial:** O princípio inegociável de auditoria ofensiva *"No exploit, no report"*: relatórios de vulnerabilidade só têm valor se acompanhados de Proof-of-Concept (PoC) determinística e reproduzível.
-* **Absorção no Foundry:** Cláusula mestra do [`@security-auditor`](file:///.agents/subagents/verifiers/security-auditor.md): não são aceitas suposições teóricas de falhas, apenas testes e exploits verificáveis.
+* **Absorção no Foundry:** Cláusula mestra do [`@security-auditor`](../.agents/subagents/verifiers/security-auditor.md): não são aceitas suposições teóricas de falhas, apenas testes e exploits verificáveis.
 
 ### 20. [`KeygraphHQ/shannon`](https://github.com/KeygraphHQ/shannon)
 * **Autor / Organização:** Keygraph Team
@@ -164,7 +166,7 @@ Esta leva blindou o Foundry com rigor militar de cibersegurança, auditoria emp�
 ### 26. [`thedaviddias/Front-End-Performance-Checklist`](https://github.com/thedaviddias/Front-End-Performance-Checklist)
 * **Autor / Organização:** David Dias
 * **Conceito Primordial:** A bíblia de otimização de performance frontend com metas agressivas de Core Web Vitals (LCP < 1.2s, INP < 50ms, CLS = 0).
-* **Absorção no Foundry:** As metas de desempenho atribuídas ao subagente [`@web-performance-auditor`](file:///.agents/subagents/verifiers/web-performance-auditor.md).
+* **Absorção no Foundry:** As metas de desempenho atribuídas ao subagente [`@web-performance-auditor`](../.agents/subagents/verifiers/web-performance-auditor.md).
 
 ### 27. [`thedaviddias/Front-End-Design-Checklist`](https://github.com/thedaviddias/Front-End-Design-Checklist)
 * **Autor / Organização:** David Dias
@@ -194,7 +196,7 @@ Esta leva blindou o Foundry com rigor militar de cibersegurança, auditoria emp�
 ### 32. [`addyosmani/essential-js-design-patterns`](https://github.com/addyosmani/essential-js-design-patterns)
 * **Autor / Organização:** Addy Osmani (O'Reilly)
 * **Conceito Primordial:** A aplicação canônica dos padrões clássicos do Gang of Four (GoF: Module, Observer, Facade, Mediator, Singleton) na arquitetura web moderna.
-* **Absorção no Foundry:** Padrões de código auditados pelo [`@code-reviewer`](file:///.agents/subagents/verifiers/code-reviewer.md) no Eixo de Manutenibilidade e Arquitetura.
+* **Absorção no Foundry:** Padrões de código auditados pelo [`@code-reviewer`](../.agents/subagents/verifiers/code-reviewer.md) no Eixo de Manutenibilidade e Arquitetura.
 
 ### 33. [`addyosmani/web-quality-skills`](https://github.com/addyosmani/web-quality-skills)
 * **Autor / Organização:** Addy Osmani
@@ -240,7 +242,7 @@ Esta leva transformou o ecossistema conceitual em uma experiência de software e
 ### 40. [`pipecat-ai/pipecat`](https://github.com/pipecat-ai/pipecat)
 * **Autor / Organização:** Daily.co
 * **Conceito Primordial:** Framework de IA de voz em tempo real de ultrabaixa latência e arquitetura multimodal orientada a eventos.
-* **Absorção no Foundry:** A arquitetura do sintetizador de áudio Web Audio do Cockpit (`cockpit/audio-synth.js`), disparando notificações sonoras a 60 FPS por evento agêntico.
+* **Absorção no Foundry:** A arquitetura do sintetizador de áudio Web Audio do painel do protótipo original (da versão original), disparando notificações sonoras a 60 FPS por evento agêntico.
 
 ### 41. [`VoltAgent/skills`](https://github.com/VoltAgent/skills)
 * **Autor / Organização:** VoltAgent Team
@@ -255,7 +257,7 @@ Esta leva transformou o ecossistema conceitual em uma experiência de software e
 ### 43. [`chaitanyagiri/munder-difflin`](https://github.com/chaitanyagiri/munder-difflin) (`munderdiffl.in`)
 * **Autor / Organização:** Chaitanya Giri
 * **Conceito Primordial:** O escritório 2D retro em Pixel Art com agentes autônomos que caminham entre salas operacionais, associado ao padrão arquitetural **Single-Committer Git**: múltiplos agentes operam em salas temáticas, mas apenas o governador despacha commits.
-* **Absorção no Foundry:** A inspiração direta para o **Antigravity Cockpit 2D** (`cockpit/`), o layout do andar corporativo com 4 salas especializadas e a política do Single-Committer.
+* **Absorção no Foundry:** A inspiração direta para o **painel visual do protótipo original 2D** (da versão original), o layout do andar corporativo com 4 salas especializadas e a política do Single-Committer.
 
 ---
 
@@ -271,7 +273,7 @@ Esta leva forneceu os princípios matemáticos e de processo para os loops de au
 ### 45. [`earendil-works/pi`](https://github.com/earendil-works/pi)
 * **Autor / Organização:** Earendil Works
 * **Conceito Primordial:** *Supply-Chain Hardening* e isolamento de dependências: proibição de pacotes transitivos não auditados, empacotamento offline de bibliotecas essenciais e verificação criptográfica de hashes.
-* **Absorção no Foundry:** Todas as dependências do Cockpit 2D e do Design System são 100% locais e empacotadas (sem CDNs externas inseguras).
+* **Absorção no Foundry:** Todas as dependências do painel visual do protótipo original e do Design System são 100% locais e empacotadas (sem CDNs externas inseguras).
 
 ### 46. [`cobusgreyling/loop-engineering`](https://github.com/cobusgreyling/loop-engineering)
 * **Autor / Organização:** Cobus Greyling
@@ -389,12 +391,12 @@ A tabela a seguir consolida a correspondência direta e inequívoca entre cada u
 | **10** | `COG-second-brain` | Huy Tieu | Skill `documentation-and-adrs` e ciclo de vida de ADRs |
 | **11** | `awesome-llm-apps` | Shubham Saboo | Esteira analítica e taxonomia de prompts agênticos |
 | **12** | `ECC` | Affaan Mustafa | Context pinching e validação imediata com linters |
-| **13** | `overclick` | Ustoppble | WBS task board e contadores de steps no Cockpit 2D HUD |
-| **14** | `herdr` | Herdr Dev Team | Daemon SSE em `cockpit/agent-scanner.js` para telemetria contínua |
+| **13** | `overclick` | Ustoppble | WBS task board e contadores de steps no painel visual do protótipo original HUD |
+| **14** | `herdr` | Herdr Dev Team | Daemon SSE em da versão original para telemetria contínua |
 | **15** | `cua` | CUA Team | Princípios de isolamento e execução determinística de comandos |
 | **16** | `langflow` | DataStax / Langflow | Contratos fortemente tipados entre nós de execução |
 | **17** | `awesome-mcp-servers` | Punkpeye | Catálogo e curadoria da infraestrutura MCP do Foundry |
-| **18** | `gsap-skills` | GreenSock Team | Motor visual a 60 FPS do Cockpit e proscrição de layout thrashing |
+| **18** | `gsap-skills` | GreenSock Team | Motor visual a 60 FPS do painel do protótipo original e proscrição de layout thrashing |
 | **19** | `strix` | Strix AI | Cláusula "No exploit, no report" do `@security-auditor` |
 | **20** | `shannon` | Keygraph Team | Relatórios executivos de auditoria e formato de scorecard |
 | **21** | `Anthropic-Cybersecurity-Skills` | Mukul Mahipal | Skill `security-defense` e matriz MITRE ATT&CK / F3 |
@@ -416,10 +418,10 @@ A tabela a seguir consolida a correspondência direta e inequívoca entre cada u
 | **37** | `pm-skills` | Huy Tieu | Decomposição em WBS atômica e relatórios de progresso diário |
 | **38** | `all-rag-techniques` | Shubham Saboo | Estratégias de recuperação de contexto com Graph RAG e compressão |
 | **39** | `claude-mem` | Alex Newman (thedotmack) | Progressive Disclosure: contexto atômico e limpo para subagentes |
-| **40** | `pipecat` | Daily.co | Arquitetura de áudio orientada a eventos em `cockpit/audio-synth.js` |
+| **40** | `pipecat` | Daily.co | Arquitetura de áudio orientada a eventos em da versão original |
 | **41** | `VoltAgent/skills` | VoltAgent Team | Circuit Breaker de 3 Rodadas no loop de verificação fechada |
 | **42** | `FreeToken` | UC Berkeley / MIT | Reuso estrito de prefixos cacheados de regras e contexto estático |
-| **43** | `munder-difflin` | Chaitanya Giri | Cockpit 2D em Pixel Art (`cockpit/`) e arquitetura Single-Committer Git |
+| **43** | `munder-difflin` | Chaitanya Giri | painel visual do protótipo original em Pixel Art (da versão original) e arquitetura Single-Committer Git |
 | **44** | `aiden` | Taracod Labs | Princípio "Proof over Declared Done" em `templates/walkthrough_template.md` |
 | **45** | `pi` | Earendil Works | Supply-Chain Hardening e empacotamento offline de bibliotecas e ícones |
 | **46** | `loop-engineering` | Cobus Greyling | Maturação para Loops L3 (governança soberana com portões executáveis) |
@@ -456,7 +458,7 @@ Esta leva expande o ecossistema com tecnologias consolidadas de injeção de doc
 ### 61. [`Jakubantalik/transitions.dev`](https://github.com/Jakubantalik/transitions.dev)
 * **Autor / Organização:** Jakub Antalik (Designer & Creative Developer)
 * **Conceito Primordial:** 12 microinterações e transições atômicas em CSS puro namespaced (`t-*`), aceleradas por GPU, com CLI oficial (`npx transitions-dev add`) e zero dependência de runtime JS.
-* **Absorção no Foundry:** Fornece o catálogo canônico de microinterações táteis integradas à skill `frontend-ui-engineering` e ao Cockpit 2D.
+* **Absorção no Foundry:** Fornece o catálogo canônico de microinterações táteis integradas à skill `frontend-ui-engineering` e ao painel visual do protótipo original.
 
 ### 62. [`upstash/context7`](https://github.com/upstash/context7)
 * **Autor / Organização:** Upstash
@@ -481,7 +483,7 @@ Esta leva expande o ecossistema com tecnologias consolidadas de injeção de doc
 ### 66. [`shapeof.ai`](https://www.shapeof.ai)
 * **Autor / Organização:** Shape of AI Team
 * **Conceito Primordial:** A biblioteca canônica de Padrões de UX para Produtos com IA, categorizada em 6 zonas (Wayfinders, Prompt Actions, Tuners, Governors, Trust Builders e Identifiers).
-* **Absorção no Foundry:** Padronização da experiência de observabilidade, portões interativos de aprovação humana e indicadores de telemetria no Cockpit 2D.
+* **Absorção no Foundry:** Padronização da experiência de observabilidade, portões interativos de aprovação humana e indicadores de telemetria no painel visual do protótipo original.
 
 ---
 

@@ -11,15 +11,17 @@ Estrutura, audita e provisiona repositórios profissionais no GitHub. Esta skill
 
 ## ⚡ 1. Visão Geral & Princípios Técnicos
 
-1. **BLUF (Bottom Line Up Front):** Toda infraestrutura de repositório deve ser declarada como código (`as-code`), determinística e autodocumentada.
-2. **Imutabilidade da Branch Principal:** `main` é protegida. Nenhuma alteração entra sem Pull Request validado por CI, linter e code review.
-3. **Isolamento de Domínio:** Organização por funcionalidade (*Package by Feature*) sobre organização por camadas genéricas (*Package by Layer*).
-4. **Governança Estrita:** Sem issues ou PRs livres de formulário. O repositório impõe contratos via YAML templates e checklists obrigatórios.
+1. **Configuração reproduzível:** Versione a configuração que a equipe precisa revisar e reproduzir.
+2. **Proteções:** Ajuste a proteção da branch principal, revisões e checagens ao fluxo do projeto.
+3. **Organização:** Siga a arquitetura existente. Escolha uma disposição por funcionalidade ou camadas quando fizer sentido.
+4. **Governança proporcional:** Use formulários e checklists quando reduzirem omissões recorrentes. Ajuste o fluxo de issues e PRs à comunidade.
 5. **AI-Ready por Padrão:** O repositório deve ser navegável tanto por humanos quanto por agentes de IA, com arquivos `AGENTS.md` e roteamento progressivo de contexto.
 
 ---
 
-## 📁 2. Estrutura Completa de Pastas (Padrão Enterprise)
+## 2. Exemplo de estrutura de pastas
+
+Selecione as partes úteis ao repositório.
 
 ```text
 .
@@ -93,7 +95,7 @@ body:
       label: "Passos para Reproduzir"
       description: "Sequência determinística de ações para disparar a falha."
       placeholder: |
-        1. Acesse a tela '/vendas/pdv.php'
+        1. Acesse a tela '/examples'
         2. Adicione o item '001' ao carrinho
         3. Clique em 'Concluir Venda' sem informar forma de pagamento
     validations:
@@ -159,7 +161,7 @@ body:
     attributes:
       label: "Solução Proposta"
       description: "Como a funcionalidade deve se comportar tecnicamente."
-      placeholder: "Adicionar busca incremental por nome do produto com debounce de 250ms na topbar do PDV..."
+      placeholder: "Adicionar busca incremental por nome do produto com debounce de 250ms na lista de exemplos..."
     validations:
       required: true
   - type: textarea
@@ -184,15 +186,15 @@ body:
 blank_issues_enabled: false
 contact_links:
   - name: "Documentação Oficial"
-    url: "https://github.com/mrcodingdev/mrstock-erp/tree/main/docs"
+    url: "https://github.com/OWNER/REPOSITORY/tree/main/docs"
     about: "Consulte nossos manuais, guias e referências antes de abrir uma solicitação."
   - name: "Suporte de Segurança"
-    url: "https://github.com/mrcodingdev/mrstock-erp/security/policy"
+    url: "https://github.com/OWNER/REPOSITORY/security/policy"
     about: "Para reportar vulnerabilidades críticas de segurança, use nosso canal privado."
 ```
 
 ### 3.4. `.github/PULL_REQUEST_TEMPLATE.md`
-```markdown
+````markdown
 ## 📋 Descrição das Alterações
 <!-- BLUF: Resuma em 1 ou 2 frases o que este PR realiza e por quê. -->
 
@@ -228,7 +230,7 @@ contact_links:
 ```shell
 # Cole aqui o comando determinístico executado e o resultado obtido
 ```
-```
+````
 
 ### 3.5. `.github/dependabot.yml`
 ```yaml
@@ -280,19 +282,19 @@ updates:
 # Cada linha define um padrão de caminho e os engenheiros responsáveis pela aprovação compulsória.
 
 # Responsáveis padrão por todo o repositório
-*                   @mrcodingdev
+*                   @example-org/maintainers
 
 # Governança de CI/CD, Workflows e Infraestrutura GitHub
-/.github/           @mrcodingdev
-/.devcontainer/     @mrcodingdev
+/.github/           @example-org/maintainers
+/.devcontainer/     @example-org/maintainers
 
 # Documentação Canônica e Decisões de Arquitetura
-/docs/              @mrcodingdev
+/docs/              @example-org/maintainers
 
 # Módulos de Domínio Crítico (Finanças, Vendas e Banco de Dados)
-/src/Modules/Financeiro/   @mrcodingdev
-/src/Modules/Vendas/       @mrcodingdev
-/database/                 @mrcodingdev
+/src/modules/billing/   @example-org/maintainers
+/src/modules/search/       @example-org/maintainers
+/database/                 @example-org/maintainers
 ```
 
 ---
@@ -407,7 +409,7 @@ O padrão **Diátaxis** divide a documentação em 4 propósitos técnicos disti
 
 * **Status:** Aceito
 * **Data:** 2026-09-19
-* **Decisores:** Equipe de Engenharia MrStock
+* **Decisores:** Equipe de engenharia do projeto
 
 ## Contexto
 Decisões técnicas complexas frequentemente perdem seu contexto histórico ao longo do tempo. Quando novos desenvolvedores ou agentes de IA entram no repositório, é difícil discernir os motivos pelos quais determinada arquitetura foi escolhida ou rejeitada, levando a discussões repetidas ou refatorações inadequadas.
@@ -425,65 +427,25 @@ Adotamos o padrão Michael Nygard de Architecture Decision Records (ADRs). Todas
 * Exige disciplina compulsória no processo de Pull Request para redigir o ADR antes de introduzir mudanças de arquitetura.
 ```
 
-### 5.3. Template de `README.md` Técnico Sem Slop
-```markdown
-# [Nome do Repositório]
+### 5.3. Template de README
 
-> [Descrição técnica de 1 parágrafo direto ao ponto explicando a função do sistema, público-alvo e problema resolvido].
+````markdown
+# [Nome do projeto]
 
----
+[Objetivo, público e resultado principal.]
 
-## ⚡ Quickstart
+## Instalação e uso
 
-### Pré-requisitos
-* PHP 8.2+
-* Composer 2.7+
-* MySQL 8.0+
+[Pré-requisitos e comandos da stack. Inclua um exemplo pela entrada normal.]
 
-### Instalação em 3 Passos
-```shell
-git clone https://github.com/usuario/repositorio.git
-cd repositorio
-composer install
-cp .env.example .env
-```
+## Verificação
 
-### Execução dos Testes
-```shell
-vendor/bin/phpunit tests/
-```
+[Comandos de teste e validação usados pelo projeto.]
 
----
+## Arquitetura e documentação
 
-## 🏛️ Arquitetura
-
-```mermaid
-graph TD
-    Client[Cliente / Navegador] -->|HTTPS / TLS 1.3| Nginx[Web Server / Proxy]
-    Nginx --> App[Core PHP 8.2 / Application Layer]
-    App --> DB[(MySQL mrstock_db)]
-    App --> Cache[(Redis Cache / Sessions)]
-```
-
----
-
-## 🛠️ Comandos Operacionais
-
-| Comando | Descrição |
-| :--- | :--- |
-| `composer test` | Executa a suíte completa de testes unitários |
-| `composer lint` | Valida padrões de código via PHP_CodeSniffer |
-| `composer format` | Formata o código conforme regras do PSR-12 |
-
----
-
-## 📖 Documentação
-Consulte a documentação completa em [`docs/`](docs/):
-* [Tutoriais de Instalação](docs/tutorials/)
-* [Guias Como-Fazer](docs/how-to/)
-* [Especificações de API e Banco](docs/reference/)
-* [Decisões de Arquitetura (ADRs)](docs/adr/)
-```
+[Componentes principais e links para contratos e decisões, quando aplicáveis.]
+````
 
 ### 5.4. Template de `SECURITY.md` Enxuto
 ```markdown
@@ -502,7 +464,7 @@ Apenas as versões listadas abaixo recebem atualizações ativas de segurança:
 Para relatar uma vulnerabilidade de segurança:
 1. **NUNCA abra uma issue pública.**
 2. Utilize o recurso oficial **GitHub Private Vulnerability Reporting** na aba `Security` deste repositório.
-3. Se preferir e-mail, envie para: `seguranca@mrstock.com.br`.
+3. Se preferir e-mail, envie para: `security@example.com`.
 
 ### SLA de Resposta
 * **Confirmação inicial do relato:** até 48 horas úteis.
@@ -533,14 +495,14 @@ Este repositório adota as 4 Leis de Karpathy:
 - Frontend & Telas: `src/Views/` e `public/assets/css/`
 - Testes: `tests/`
 
-## ⚙️ Regras Inegociáveis de Engenharia
+## Práticas a adaptar ao projeto
 - **Sem Suposições:** Não presuma que um endpoint funciona sem executar o teste ou verificar o retorno de status code.
-- **Zero Segredos:** Proibido hardcodar senhas, tokens ou dados de ambiente. Tudo vem de variáveis `.env`.
-- **Validação Sintática Obrigatória:** Antes de submeter qualquer PR, execute `php -l [arquivo]` ou o linter do ecossistema.
-- **Portões Executáveis:** Todo PR substancial deve cumprir os critérios do contrato de portões (`GATES.md`).
+- **Zero Segredos:** Proibido hardcodar senhas, tokens ou dados de ambiente. Use as fontes de configuração aprovadas pelo projeto.
+- **Validação Sintática Obrigatória:** Execute os checks pertinentes à mudança e à stack.
+- **Portões Executáveis:** Registre critérios e evidências no formato adotado pelo projeto.
 ```
 
 ### 6.2. Regras de Isolamento de Contexto & Progressive Disclosure
 1. **Context Boundary (Fronteira Estrita):** Agentes devem carregar apenas o diretório do módulo ativo. Nunca leia o projeto inteiro de uma vez; utilize ferramentas cirúrgicas (`read_note_lines`, grep direcionado).
-2. **Deterministic Gates (`GATES.md`):** Exija que o agente declare os comandos de terminal determinísticos que atestam a entrega antes de solicitar aprovação de código.
+2. **Deterministic Gates (`GATES.md`):** Registre os procedimentos que demonstram o aceite, conforme o risco da tarefa.
 3. **Erradicação de AI Slop em Commits:** Mensagens de commit de agentes devem ser enxutas, informando a intenção e a causa raiz no formato Conventional Commits, sem floreios narrativos.
